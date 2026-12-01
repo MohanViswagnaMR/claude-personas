@@ -19,19 +19,19 @@ Run `bash SYNC status`.
 1. Check `gh auth status`; not logged in → tell the user to run `! gh auth login`, then stop.
 2. Say what will happen in one line ("Create a PRIVATE GitHub repo <name> and upload ~/.claude/personas — your profile, tasks and jobs") and ask to confirm (multiple choice: `Create it (default)` · `Use a different name` · `Cancel`). This uploads personal data, so always confirm.
 3. `bash SYNC setup [name]`. It refuses to continue silently if the repo isn't private — if it prints a WARNING, stop and tell the user.
-4. Turn on automatic sync: `bash SYNC hooks on` — skip this if the skill is running from a plugin (base directory is inside `~/.claude/plugins/`), because the plugin already ships the hooks.
+4. Automatic sync is **on by default**: run `bash SYNC hooks default` to make sure (it respects an earlier `auto off`) — skip for plugin installs (base directory inside `~/.claude/plugins/`), which ship the hooks.
 5. Tell the user how to add another computer (see below).
 
 ## join <owner/repo> — every other computer
 1. Persona skills must be installed there first (`git clone https://github.com/MohanViswagnaMR/claude-personas && ./install.sh`, or the plugin), and `gh auth login` done.
 2. No repo given → `gh repo list --json name,visibility` and offer the private repos whose name contains "persona" as multiple choice (+ Other).
 3. `bash SYNC join <owner/repo>`. Nothing on this computer is lost: files only here are added and uploaded; files that differ keep the online version and this computer's copy goes to `personas/_local-<time>/`; the old folder is kept as `~/.claude/personas.before-sync-<time>/`. Report those numbers; if `_local-…` has files, offer to compare and merge them (then delete that folder).
-4. `bash SYNC hooks on` (skip for plugin installs, as above). Say: restart Claude Code.
+4. `bash SYNC hooks default` (on by default; skip for plugin installs, as above). Say: restart Claude Code.
 
 ## Everyday
 - Automatic: on every Claude Code start the latest personas are pulled; after every reply that changed a persona file, the change is committed and uploaded in the background. Offline → works from the local copy and uploads later.
 - `pull` / `push` → run `bash SYNC pull` / `bash SYNC push "<short message>"` and report.
-- `auto on|off` → `bash SYNC hooks on|off`.
+- `auto on|off` → `bash SYNC hooks on|off` (default is on; "off" is remembered on this computer, even across reinstalls).
 - `disconnect` → confirm first, then `bash SYNC disconnect` (stops syncing here; keeps all files and the GitHub repo).
 
 ## Conflicts

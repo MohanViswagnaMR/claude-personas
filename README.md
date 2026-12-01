@@ -163,14 +163,15 @@ and restart Claude Code. Nothing on that computer is lost when it joins:
 | a different version of a file that's online | the online version is used; this computer's copy is kept in `personas/_local-<time>/` so you can compare (Claude offers to merge it) |
 | the whole old folder | kept as `~/.claude/personas.before-sync-<time>/` |
 
-### 3 · Everyday — automatic
+### 3 · Everyday — automatic (on by default)
 - **When Claude Code starts** → the latest personas are pulled.
 - **After a reply that changed a persona** (a new rule, an auto-learned fact, a new task) → committed and uploaded in the background.
 - **Offline** → works from the local copy, uploads next time.
 
-This runs through two small Claude Code hooks (`SessionStart` → pull, `Stop` → push). With the install
-script, `/persona-sync` adds them to `~/.claude/settings.json`; the plugin ships them itself. They do
-nothing until sync is set up.
+Automatic sync is **on by default**. It runs through two small Claude Code hooks (`SessionStart` → pull,
+`Stop` → push): `./install.sh` adds them to `~/.claude/settings.json`, the plugin ships them itself. They do
+nothing until sync is set up. Don't want it? `/persona-sync auto off` (remembered on that computer, even if
+you reinstall) or install with `./install.sh --no-auto-sync`.
 
 ### When two computers changed the same file
 If you edited the same persona on two computers before they synced, Claude tells you on the next start.
@@ -190,7 +191,7 @@ Run `/persona-sync`: for each file it shows both versions and asks **merge both*
 | `/persona-sync setup [name]` | First computer: create the private repo and upload |
 | `/persona-sync join <repo>` | Another computer: connect to your repo (`name`, `owner/name` or any git URL) |
 | `/persona-sync pull` · `push` | Sync right now |
-| `/persona-sync auto on` · `auto off` | Turn automatic sync on/off on this computer |
+| `/persona-sync auto on` · `auto off` | Automatic sync on (default) / off on this computer |
 | `/persona-sync disconnect` | Stop syncing here (keeps every file and the GitHub repo) |
 
 ### Troubleshooting

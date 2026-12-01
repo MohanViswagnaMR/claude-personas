@@ -129,7 +129,14 @@ PY
 }
 
 do_hooks() {
-  python3 - "$CLAUDE/settings.json" "$SELF" "$1" <<'PY'
+  # "off" is remembered per computer so a reinstall doesn't turn it back on; "default" = on unless turned off
+  local mode="$1" marker="$CLAUDE/.persona-sync-off"
+  case "$mode" in
+    off) touch "$marker";;
+    on) rm -f "$marker";;
+    default) [[ -e "$marker" ]] && { echo "Automatic sync stays off (turned off earlier — /persona-sync auto on to enable)"; return 0; }; mode=on;;
+  esac
+  python3 - "$CLAUDE/settings.json" "$SELF" "$mode" <<'PY'
 import json,os,sys
 path,script,mode=sys.argv[1:4]
 d=json.load(open(path)) if os.path.exists(path) else {}
@@ -160,6 +167,18 @@ case "$cmd" in
   push) do_push "$@";;
   status) do_status;;
   hooks) do_hooks "${1:-on}";;
+  unhook) HOOK=1; python3 - "$CLAUDE/settings.json" <<'PY'
+import json,os,sys
+p=sys.argv[1]
+if os.path.exists(p):
+    d=json.load(open(p)); h=d.get("hooks",{})
+    for ev in list(h):
+        h[ev]=[m for m in h[ev] if not any("persona_sync.sh" in x.get("command","") for x in m.get("hooks",[]))]
+        if not h[ev]: h.pop(ev)
+    if not h: d.pop("hooks",None)
+    json.dump(d,open(p,"w"),indent=2); open(p,"a").write("\n")
+PY
+  ;;
   disconnect) synced && rm -rf "$DIR/.git" && echo "Stopped syncing on this computer. All files kept." || echo "Not synced.";;
   *) echo "Unknown command: $cmd"; exit 1;;
 esac
