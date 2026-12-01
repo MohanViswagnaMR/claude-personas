@@ -1,8 +1,8 @@
 ---
 name: Report
 slug: report
+owner: <person-slug>       # the persona this task belongs to
 aliases: [status-report, progress-report, weekly-report]
-persona:
 jobs: []
 save_to:
 updated: 2026-12-02

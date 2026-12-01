@@ -26,13 +26,14 @@ patterns seen 2+ times) and saves them to the right section, tagged `_(auto)_`, 
 `📝 Saved to …` line. Set per person with `auto_learn: auto | ask | off`. Contradictions always ask first.
 `/persona-remember review` keeps/deletes auto entries; `undo` removes the last one; `/persona-off` does a final sweep.
 
-## TASK — a routine · `~/.claude/personas/tasks/<task>.md`
-A saved recipe you run on demand: Purpose · Inputs · Steps · Output format · Rules · Checklist, plus an
-optional default person, jobs and `save_to:` file (`{date}`, `{topic}`, `{task}`). It runs in the person's
-style and the task's jobs. Starter tasks: `notes`, `report`. A person's tweaks go in their `## Task notes`.
+## TASK — a person's own routine · `~/.claude/personas/<person>/tasks/<task>.md`
+Each person has their own tasks — not shared. A task is a saved recipe: Purpose · Inputs · Steps · Output
+format · Rules · Checklist, plus optional jobs and a `save_to:` file (`{date}`, `{topic}`, `{task}`, `{person}`).
+It runs in that person's style. `_task-examples/` has `notes` and `report` to start from.
 ```
-/persona-task notes meeting.txt        → clean notes from a transcript
-/persona-task report this week --save  → status report, saved to a file
+/create-task alex notes                 → give Alex a notes task (from the example)
+/persona-task alex notes meeting.txt    → run it
+/persona-task report this week --save   → run the active person's report task, save to a file
 ```
 
 ## Commands
@@ -48,7 +49,7 @@ style and the task's jobs. Starter tasks: `notes`, `report`. A person's tweaks g
 | `/persona-remember auto on\|ask\|off` · `review` · `undo` | Auto-learn mode / review auto entries / undo last |
 | `/persona-list` · `/job-list` | List people / jobs |
 | `/create-job <job>` · `/job-edit <job> <change>` | New job / change or delete a job |
-| `/persona-task <task> [input]` | Run a routine task (no argument = list) |
-| `/create-task <name>` · `/task-edit <task> <change>` | New routine / change or delete one |
+| `/persona-task [person] <task> [input]` | Run one of that person's tasks (no task = list theirs) |
+| `/create-task [person] <name>` · `/task-edit [person] <task> <change>` | New task for a person / change, copy or delete |
 | `/persona-off` | Back to normal |
 | `/persona-delete <name>` | Delete a person (asks first) |

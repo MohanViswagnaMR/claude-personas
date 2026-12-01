@@ -6,7 +6,7 @@ argument-hint: <job> | +<job> | -<job>     e.g.  marketer   |  +video-editor  | 
 
 # /persona-job — change jobs for the active persona
 
-> **First run:** if any of `~/.claude/personas/_TEMPLATE.md`, `~/.claude/personas/jobs/_JOB_TEMPLATE.md`, `~/.claude/personas/tasks/_TASK_TEMPLATE.md` is missing, set up first: copy every file from `<this skill's base directory>/../../starter/` into `~/.claude/personas/`, `starter/jobs/` into `jobs/` and `starter/tasks/` into `tasks/`, **without overwriting** existing files. Then continue.
+> **First run:** if any of `~/.claude/personas/_TEMPLATE.md`, `~/.claude/personas/_TASK_TEMPLATE.md`, `~/.claude/personas/jobs/_JOB_TEMPLATE.md` is missing, set up first: copy every file from `<this skill's base directory>/../../starter/` into `~/.claude/personas/`, `starter/jobs/` into `jobs/` and `starter/task-examples/` into `_task-examples/`, **without overwriting** existing files. Then continue.
 
 Arguments: `$ARGUMENTS`
 

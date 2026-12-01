@@ -1,8 +1,8 @@
 ---
 name: Notes
 slug: notes
+owner: <person-slug>       # the persona this task belongs to
 aliases: [note, meeting-notes, summary-notes]
-persona:
 jobs: []
 save_to:
 updated: 2026-12-02

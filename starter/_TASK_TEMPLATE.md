@@ -1,8 +1,8 @@
 ---
 name: <Task name>
 slug: <task-slug>
+owner: <person-slug>       # the persona this task belongs to
 aliases: []
-persona:               # optional: default person if none is active, e.g. alex
 jobs: []               # optional: jobs to think in while running, e.g. [marketer]
 save_to:               # optional: where to save the result, e.g. ~/Documents/notes/{date}-{topic}.md  (empty = show in chat)
 updated: <YYYY-MM-DD>

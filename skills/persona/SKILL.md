@@ -6,13 +6,13 @@ argument-hint: <name> [job1, job2 ...]   e.g.  alex video-editor, marketer
 
 # /persona — load a person (and their jobs)
 
-> **First run:** if any of `~/.claude/personas/_TEMPLATE.md`, `~/.claude/personas/jobs/_JOB_TEMPLATE.md`, `~/.claude/personas/tasks/_TASK_TEMPLATE.md` is missing, set up first: copy every file from `<this skill's base directory>/../../starter/` into `~/.claude/personas/`, `starter/jobs/` into `jobs/` and `starter/tasks/` into `tasks/`, **without overwriting** existing files. Then continue.
+> **First run:** if any of `~/.claude/personas/_TEMPLATE.md`, `~/.claude/personas/_TASK_TEMPLATE.md`, `~/.claude/personas/jobs/_JOB_TEMPLATE.md` is missing, set up first: copy every file from `<this skill's base directory>/../../starter/` into `~/.claude/personas/`, `starter/jobs/` into `jobs/` and `starter/task-examples/` into `_task-examples/`, **without overwriting** existing files. Then continue.
 
 Arguments: `$ARGUMENTS`
 
 ## What gets loaded
 **WHO (the person)** — how to talk to them:
-1. Main file `~/.claude/personas/<slug>.md` (skip `_TEMPLATE.md`, `_PROJECT_TEMPLATE.md`, `README.md`).
+1. Main file `~/.claude/personas/<slug>.md` (skip `_TEMPLATE.md`, `_PROJECT_TEMPLATE.md`, `_TASK_TEMPLATE.md`, `README.md`; folders like `<slug>/` hold that person's tasks).
 2. `## Per project` bullets in it whose label matches the current project's folder name.
 3. Project add-on `<project root>/.claude/personas/<slug>.md` (`extends: <slug>`).
    Project root = `git rev-parse --show-toplevel`, else the working directory.
@@ -27,7 +27,7 @@ Arguments: `$ARGUMENTS`
    - No job given → use `default_jobs:` from the persona; if empty, run with no job (general help).
    - Persona not found → show list, offer `/create-persona <name>`. Two matches → ask.
    - **Job not found** → say so and offer: (a) create it now via `/create-job <job>`, or (b) use it just for this chat — draft a mindset, skills and thinking format from general knowledge, show it in 4–6 lines, and use it without saving.
-2. **Read every file found, in full** (Read tool). Find the project root with one Bash call.
+2. **Read every file found, in full** (Read tool). Find the project root with one Bash call. Also list (names only) the person's tasks in `~/.claude/personas/<slug>/tasks/` and the project's `<root>/.claude/personas/<slug>/tasks/`.
 3. **Work out who they are.** Compute their current age from `dob:` and today's date (don't state it unless relevant). Use Identity, Education, Experience and Life & lifestyle to judge what they already know, what's realistic for their time, money and life stage, and which examples will land.
 4. **Activate** until `/persona-off` or another `/persona` in this chat:
    - **Address them by name** — the `call_me:` name (else first name). Use it naturally: at the start of a reply and when it matters, not in every sentence.
@@ -40,7 +40,7 @@ Arguments: `$ARGUMENTS`
    - You are still Claude answering *for* this person — never claim to be them or a human.
 5. **Confirm in one line**, addressed to them, in their style, e.g.
    `Hi Alex — ready as Video Editor + Marketer (+ my-shop project rules). Short steps, examples first.`
-   If the message also held a question, answer it straight away.
+   Add `· tasks: report, notes` if they have any. If the message also held a question, answer it straight away.
 
 ## Auto-learn (keeps the persona growing from the chat)
 Mode = `auto_learn:` in the persona frontmatter (`auto` if missing). Say the mode in the confirm line, e.g. `· auto-learn on`.
@@ -65,5 +65,5 @@ Change the mode with `/persona-remember auto on|ask|off`.
 
 ## While active
 - `/persona-job` switches, adds or drops jobs without reloading the person.
-- `/persona-task <task> [input]` runs a saved routine (report, notes, …) for this person.
+- `/persona-task <task> [input]` runs one of this person's own routine tasks (`~/.claude/personas/<slug>/tasks/`).
 - If the work moves to a different project, re-check the project layers. On "reload", re-read everything.

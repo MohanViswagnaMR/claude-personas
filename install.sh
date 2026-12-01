@@ -13,17 +13,18 @@ if [[ "${1:-}" == "uninstall" ]]; then
   exit 0
 fi
 
-mkdir -p "$CLAUDE/skills" "$CLAUDE/personas/jobs" "$CLAUDE/personas/tasks"
+mkdir -p "$CLAUDE/skills" "$CLAUDE/personas/jobs" "$CLAUDE/personas/_task-examples"
 for s in "${SKILLS[@]}"; do
   rm -rf "$CLAUDE/skills/$s"
   cp -r "$SRC/skills/$s" "$CLAUDE/skills/$s"
 done
 
-# Starter files: templates/README are refreshed; your personas, jobs and tasks are never overwritten.
+# Starter files: templates, examples and README are refreshed; your personas, jobs and tasks are never overwritten.
 cp "$SRC/starter/_TEMPLATE.md" "$SRC/starter/_PROJECT_TEMPLATE.md" "$SRC/starter/README.md" "$CLAUDE/personas/"
 cp "$SRC/starter/jobs/_JOB_TEMPLATE.md" "$CLAUDE/personas/jobs/"
-cp "$SRC/starter/tasks/_TASK_TEMPLATE.md" "$CLAUDE/personas/tasks/"
-for d in jobs tasks; do
+cp "$SRC/starter/_TASK_TEMPLATE.md" "$CLAUDE/personas/"
+cp "$SRC"/starter/task-examples/*.md "$CLAUDE/personas/_task-examples/"   # examples, refreshed
+for d in jobs; do
   for f in "$SRC"/starter/$d/*.md; do
     [[ -e "$CLAUDE/personas/$d/$(basename "$f")" ]] || cp "$f" "$CLAUDE/personas/$d/"
   done
