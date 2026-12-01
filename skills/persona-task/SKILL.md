@@ -1,7 +1,7 @@
 ---
 name: persona-task
-description: Run one of a person's own routine tasks (~/.claude/personas/<person>/tasks/<task>.md — e.g. Alex's report or notes) in that person's style, following the task's steps and output format. Tasks belong to one persona, not shared. With no task given, lists that person's tasks. Use when the user types /persona-task [person] <task> [input], or says "run Alex's report task", "do my notes routine".
-argument-hint: [person] <task> [input / topic / file] [--save]   e.g.  alex notes meeting.txt
+description: Run one of a person's own routine tasks (~/.claude/personas/<person>/tasks/<task>.md — e.g. Alex's report or notes) in that person's style, following the task's steps and output format. Tasks belong to one persona, not shared. With no task given, lists that person's tasks. Use when the user types /persona-task <task> [input] (person optional — defaults to the persona loaded with /persona), or says "run Alex's report task", "do my notes routine".
+argument-hint: <task> [input] [--save]   (person optional — uses the loaded persona)   e.g.  notes meeting.txt
 ---
 
 # /persona-task — run a person's routine task
@@ -16,7 +16,7 @@ Arguments: `$ARGUMENTS`
 - `~/.claude/personas/_task-examples/` holds examples (notes, report) — they are NOT runnable tasks; `/create-task` copies them into a person.
 
 ## Steps
-1. **Whose tasks.** If the first word matches a persona (slug / `name:` / `call_me:` / `aliases:`), that's the person and the rest is the task + input. Otherwise use the persona active in this chat. Neither → ask which person (list personas that have tasks).
+1. **Whose tasks.** Normally the persona already loaded with `/persona` — no name needed. Only if the first word matches a persona AND is not one of the active person's tasks (slug / `name:` / `call_me:` / `aliases:`), that's the person and the rest is the task + input. Otherwise use the persona active in this chat. Neither → ask which person (list personas that have tasks).
 2. **No task given** → list that person's tasks: Task | Aliases | Purpose | Jobs | Saves to. End with `/persona-task <task> …` to run, `/create-task <name>` to add one for them. Stop.
 3. **Match the task** among **that person's tasks only** (slug / `name:` / `aliases:`, close spellings ok). Not found → say "<Name> has no <task> task", list theirs, and offer `/create-task <task>` (mention a matching example in `_task-examples/` if there is one). Never run another person's task.
 4. **Read the task file in full.** Load the person the `/persona` way (main file + project layers) if not already active.

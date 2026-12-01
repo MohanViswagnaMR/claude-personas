@@ -32,8 +32,9 @@ format · Rules · Checklist, plus optional jobs and a `save_to:` file (`{date}`
 It runs in that person's style. `_task-examples/` has `notes` and `report` to start from.
 ```
 /create-task alex notes                 → give Alex a notes task (from the example)
-/persona-task alex notes meeting.txt    → run it
-/persona-task report this week --save   → run the active person's report task, save to a file
+/persona alex notes meeting.txt         → load Alex and run his notes task in one go
+/persona alex                           → or load Alex first…
+/persona-task notes meeting.txt         → …then run tasks without repeating the name
 ```
 
 ## Commands
@@ -49,7 +50,8 @@ It runs in that person's style. `_task-examples/` has `notes` and `report` to st
 | `/persona-remember auto on\|ask\|off` · `review` · `undo` | Auto-learn mode / review auto entries / undo last |
 | `/persona-list` · `/job-list` | List people / jobs |
 | `/create-job <job>` · `/job-edit <job> <change>` | New job / change or delete a job |
-| `/persona-task [person] <task> [input]` | Run one of that person's tasks (no task = list theirs) |
+| `/persona <name> <task> [input]` | Load the person and run their task in one go |
+| `/persona-task <task> [input]` | Run a task of the loaded person (no task = list theirs) |
 | `/create-task [person] <name>` · `/task-edit [person] <task> <change>` | New task for a person / change, copy or delete |
 | `/persona-off` | Back to normal |
 | `/persona-delete <name>` | Delete a person (asks first) |

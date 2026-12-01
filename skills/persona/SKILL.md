@@ -1,7 +1,7 @@
 ---
 name: persona
-description: Load a saved persona (who a person is, how they write and understand, their rules — from ~/.claude/personas/<name>.md plus project add-ons) and optionally one or more jobs (~/.claude/personas/jobs/<job>.md, e.g. coding, video-editor, marketer) that set the skills and thinking format. Then answer the rest of the chat for that person, addressing them by name. Use when the user types /persona <name> [job, job], or says "act for Alex as a marketer", "I'm asking as <name>".
-argument-hint: <name> [job1, job2 ...]   e.g.  alex video-editor, marketer
+description: Load a saved persona (who a person is, how they write and understand, their rules — from ~/.claude/personas/<name>.md plus project add-ons) and optionally one or more jobs (~/.claude/personas/jobs/<job>.md, e.g. coding, video-editor, marketer) that set the skills and thinking format. Then answer the rest of the chat for that person, addressing them by name. Use when the user types /persona <name> [job, job] [task [input]] (a task name runs that person's routine task right after loading), or says "act for Alex as a marketer", "I'm asking as <name>".
+argument-hint: <name> [job, job] [task [input]]   e.g.  alex video-editor, marketer   ·   alex notes meeting.txt
 ---
 
 # /persona — load a person (and their jobs)
@@ -22,7 +22,11 @@ Arguments: `$ARGUMENTS`
 5. That person's `## Job notes` bullets for the job (main file and add-on).
 
 ## Steps
-1. **Parse.** Match the longest leading part of the arguments against persona slug / `name:` / `call_me:` / `aliases:` (case-insensitive, close spellings ok). The rest = jobs, split on commas, `+`, `and` or spaces; match each against job slug / `name:` / `aliases:` (e.g. "Video-editor" → video-editor, "coder" → coding).
+1. **Parse.** Match the longest leading part of the arguments against persona slug / `name:` / `call_me:` / `aliases:` (case-insensitive, close spellings ok). Then read the remaining words left to right:
+   - a word matching one of **this person's tasks** (`~/.claude/personas/<slug>/tasks/`, project copy first; slug / `name:` / `aliases:`) → that's the **task to run**; everything after it is the task's input. Stop reading jobs there.
+   - otherwise → a **job** (split on commas, `+`, `and` or spaces; match job slug / `name:` / `aliases:`, e.g. "Video-editor" → video-editor, "coder" → coding).
+   - A word that is both a job and one of their tasks → it's the task (say so in the confirm line).
+   Examples: `/persona mohan notes meeting.txt` → load Mohan, run his notes task on meeting.txt · `/persona mohan marketer report this week` → Mohan as marketer, then run his report task with input "this week".
    - No arguments → show the active persona + jobs + loaded layers, then list personas and jobs. Stop.
    - No job given → use `default_jobs:` from the persona; if empty, run with no job (general help).
    - Persona not found → show list, offer `/create-persona <name>`. Two matches → ask.
@@ -41,6 +45,7 @@ Arguments: `$ARGUMENTS`
 5. **Confirm in one line**, addressed to them, in their style, e.g.
    `Hi Alex — ready as Video Editor + Marketer (+ my-shop project rules). Short steps, examples first.`
    Add `· tasks: report, notes` if they have any. If the message also held a question, answer it straight away.
+6. **Task given?** Run it right away exactly as `/persona-task` does (steps 4–9 there), with the person and jobs just loaded. The persona stays active afterwards.
 
 ## Auto-learn (keeps the persona growing from the chat)
 Mode = `auto_learn:` in the persona frontmatter (`auto` if missing). Say the mode in the confirm line, e.g. `· auto-learn on`.
