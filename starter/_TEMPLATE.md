@@ -57,6 +57,10 @@ updated: <YYYY-MM-DD>
      Format:  - <job-slug>: <note>     e.g.  - coding: Python only, explain each change in 1 line -->
 - 
 
+## Task notes
+<!-- How THIS person wants a routine task done. Format:  - <task-slug>: <note>   e.g.  - report: always end with a 3-line TL;DR -->
+- 
+
 ## Per project
 <!-- Extra rules only for one project/folder. Format:  - <folder name>: <rule>
      A project can also keep its own add-on file: <project>/.claude/personas/<slug>.md -->

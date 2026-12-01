@@ -20,7 +20,7 @@ Otherwise — a full sweep of the chat:
 4. **Where each item goes**:
    - About the person in general → main file.
    - Only true for this project → project add-on (`--here` forces this for all items), creating it from `~/.claude/personas/_PROJECT_TEMPLATE.md` if needed.
-   - Only about how they want one job done → `## Job notes` (`- <job-slug>: …`).
+   - Only about how they want one job done → `## Job notes` (`- <job-slug>: …`); one routine task → `## Task notes` (`- <task-slug>: …`).
    - Then the section: clear rule/preference → Rules / Never do / Writing style / Understanding style (e.g. "didn't get it until you showed an example") / Life & lifestyle / Background / Glossary. Anything that is not a lasting rule or fact is dropped.
    **No chat memory.** Persona files hold only rules and facts about the person — never what was discussed: no conversation summaries, task details, questions asked, dates of chats or quotes. Something that isn't a lasting rule or fact is not saved.
 5. **Show the list** as `everywhere|this project|job · section | new entry` and ask with one AskUserQuestion (multiSelect, so they can untick). Write only what's approved. Never store passwords, card numbers or other secrets.

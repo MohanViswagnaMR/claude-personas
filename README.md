@@ -4,7 +4,8 @@
 
 Skills for [Claude Code](https://claude.com/claude-code) that let Claude answer **for a specific person**:
 it knows who they are, writes the way they like, explains the way they understand, follows their rules —
-and thinks in the **job** you give it (coding, marketer, video editor, or your own).
+thinks in the **job** you give it (coding, marketer, video editor, or your own) and runs your saved
+**routine tasks** (report, notes, or your own).
 
 ```
 /persona alex                         → Claude answers for Alex (with Alex's default jobs)
@@ -49,13 +50,22 @@ copied to `~/.claude/personas/` the first time you use a command.
 | **Understanding style** | How they take things in: examples first, diagrams, step-by-step, jargon explained… |
 | Rules · Never do | Always / never |
 | Background · Glossary | Their world and their shorthand |
-| Job notes | How *this* person wants a job done (`- coding: Python only`) |
+| Job notes · Task notes | How *this* person wants a job / routine done (`- coding: Python only`) |
 | Per project | Rules only for one project folder |
 
 ### JOB — the role · `~/.claude/personas/jobs/<job>.md`
 Mindset · Skills · **Thinking format** (the steps to structure any task) · Output format · Rules ·
 Quality checklist · Tools. Shared by every persona. Starter jobs: `coding`, `video-editor`, `marketer`.
 Several jobs → the first one leads, the others merge in. Unknown job → Claude offers to create it.
+
+### TASK — a routine · `~/.claude/personas/tasks/<task>.md`
+A saved recipe you run on demand: Purpose · Inputs · Steps · Output format · Rules · Checklist, plus an
+optional default person, jobs and `save_to:` file (`{date}`, `{topic}`, `{task}`). It runs in the person's
+style and the task's jobs. Starter tasks: `notes`, `report`. A person's tweaks go in their `## Task notes`.
+```
+/persona-task notes meeting.txt        → clean notes from a transcript
+/persona-task report this week --save  → status report, saved to a file
+```
 
 ### Project rules (later wins)
 1. Main persona file
@@ -83,6 +93,8 @@ Writing & understanding style come from the person; task structure comes from th
 | `/persona-remember auto on\|ask\|off` · `review` · `undo` | Auto-learn mode · review auto entries · undo last |
 | `/persona-list` · `/job-list` | List people / jobs |
 | `/create-job <job>` · `/job-edit <job> <change>` | New job · change or delete a job |
+| `/persona-task <task> [input]` | Run a routine task (no argument = list tasks) · `--for <name>` · `--save` |
+| `/create-task <name>` · `/task-edit <task> <change>` | New routine (also "save what we just did as a task") · change or delete one |
 | `/persona-off` | Back to normal answers |
 | `/persona-delete <name>` | Delete a person (asks first) |
 

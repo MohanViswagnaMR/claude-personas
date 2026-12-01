@@ -6,7 +6,7 @@ argument-hint: <name> [optional description of the person]
 
 # /create-persona — create a new person's persona
 
-> **First run:** if `~/.claude/personas/_TEMPLATE.md` does not exist, set up first: create `~/.claude/personas/jobs/` and copy every file from `<this skill's base directory>/../../starter/` into `~/.claude/personas/` (and `starter/jobs/` into `jobs/`) **without overwriting** existing files. Then continue.
+> **First run:** if any of `~/.claude/personas/_TEMPLATE.md`, `~/.claude/personas/jobs/_JOB_TEMPLATE.md`, `~/.claude/personas/tasks/_TASK_TEMPLATE.md` is missing, set up first: copy every file from `<this skill's base directory>/../../starter/` into `~/.claude/personas/`, `starter/jobs/` into `jobs/` and `starter/tasks/` into `tasks/`, **without overwriting** existing files. Then continue.
 
 Arguments: `$ARGUMENTS` (first word(s) = the name; anything after = free-text description).
 

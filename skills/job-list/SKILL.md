@@ -5,7 +5,7 @@ description: List all job definitions in ~/.claude/personas/jobs/ (and project-l
 
 # /job-list
 
-> **First run:** if `~/.claude/personas/_TEMPLATE.md` does not exist, set up first: create `~/.claude/personas/jobs/` and copy every file from `<this skill's base directory>/../../starter/` into `~/.claude/personas/` (and `starter/jobs/` into `jobs/`) **without overwriting** existing files. Then continue.
+> **First run:** if any of `~/.claude/personas/_TEMPLATE.md`, `~/.claude/personas/jobs/_JOB_TEMPLATE.md`, `~/.claude/personas/tasks/_TASK_TEMPLATE.md` is missing, set up first: copy every file from `<this skill's base directory>/../../starter/` into `~/.claude/personas/`, `starter/jobs/` into `jobs/` and `starter/tasks/` into `tasks/`, **without overwriting** existing files. Then continue.
 
 1. List `~/.claude/personas/jobs/*.md` (skip `_JOB_TEMPLATE.md`) and any `<project root>/.claude/personas/jobs/*.md` (project root = `git rev-parse --show-toplevel`, else working directory).
 2. Table: Job | Aliases | Mindset (first bullet) | Steps (count) | Where (global / project override) | Updated. Mark jobs active in this chat with ●.

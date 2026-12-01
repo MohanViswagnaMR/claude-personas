@@ -5,7 +5,7 @@
 set -euo pipefail
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLAUDE="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
-SKILLS=(persona create-persona persona-edit persona-list persona-remember persona-off persona-delete persona-job create-job job-edit job-list)
+SKILLS=(persona create-persona persona-edit persona-list persona-remember persona-off persona-delete persona-job create-job job-edit job-list persona-task create-task task-edit)
 
 if [[ "${1:-}" == "uninstall" ]]; then
   for s in "${SKILLS[@]}"; do rm -rf "$CLAUDE/skills/$s"; done
@@ -13,17 +13,20 @@ if [[ "${1:-}" == "uninstall" ]]; then
   exit 0
 fi
 
-mkdir -p "$CLAUDE/skills" "$CLAUDE/personas/jobs"
+mkdir -p "$CLAUDE/skills" "$CLAUDE/personas/jobs" "$CLAUDE/personas/tasks"
 for s in "${SKILLS[@]}"; do
   rm -rf "$CLAUDE/skills/$s"
   cp -r "$SRC/skills/$s" "$CLAUDE/skills/$s"
 done
 
-# Starter files: templates/README are refreshed, jobs and personas are never overwritten.
+# Starter files: templates/README are refreshed; your personas, jobs and tasks are never overwritten.
 cp "$SRC/starter/_TEMPLATE.md" "$SRC/starter/_PROJECT_TEMPLATE.md" "$SRC/starter/README.md" "$CLAUDE/personas/"
 cp "$SRC/starter/jobs/_JOB_TEMPLATE.md" "$CLAUDE/personas/jobs/"
-for f in "$SRC"/starter/jobs/*.md; do
-  [[ -e "$CLAUDE/personas/jobs/$(basename "$f")" ]] || cp "$f" "$CLAUDE/personas/jobs/"
+cp "$SRC/starter/tasks/_TASK_TEMPLATE.md" "$CLAUDE/personas/tasks/"
+for d in jobs tasks; do
+  for f in "$SRC"/starter/$d/*.md; do
+    [[ -e "$CLAUDE/personas/$d/$(basename "$f")" ]] || cp "$f" "$CLAUDE/personas/$d/"
+  done
 done
 
 echo "Installed ${#SKILLS[@]} skills into $CLAUDE/skills"

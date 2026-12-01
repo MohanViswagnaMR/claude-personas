@@ -26,6 +26,15 @@ patterns seen 2+ times) and saves them to the right section, tagged `_(auto)_`, 
 `📝 Saved to …` line. Set per person with `auto_learn: auto | ask | off`. Contradictions always ask first.
 `/persona-remember review` keeps/deletes auto entries; `undo` removes the last one; `/persona-off` does a final sweep.
 
+## TASK — a routine · `~/.claude/personas/tasks/<task>.md`
+A saved recipe you run on demand: Purpose · Inputs · Steps · Output format · Rules · Checklist, plus an
+optional default person, jobs and `save_to:` file (`{date}`, `{topic}`, `{task}`). It runs in the person's
+style and the task's jobs. Starter tasks: `notes`, `report`. A person's tweaks go in their `## Task notes`.
+```
+/persona-task notes meeting.txt        → clean notes from a transcript
+/persona-task report this week --save  → status report, saved to a file
+```
+
 ## Commands
 | Command | What it does |
 |---|---|
@@ -39,5 +48,7 @@ patterns seen 2+ times) and saves them to the right section, tagged `_(auto)_`, 
 | `/persona-remember auto on\|ask\|off` · `review` · `undo` | Auto-learn mode / review auto entries / undo last |
 | `/persona-list` · `/job-list` | List people / jobs |
 | `/create-job <job>` · `/job-edit <job> <change>` | New job / change or delete a job |
+| `/persona-task <task> [input]` | Run a routine task (no argument = list) |
+| `/create-task <name>` · `/task-edit <task> <change>` | New routine / change or delete one |
 | `/persona-off` | Back to normal |
 | `/persona-delete <name>` | Delete a person (asks first) |

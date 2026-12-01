@@ -27,6 +27,7 @@ First word = name (match slug, `name:` or `aliases:`, case-insensitive). No name
 - how answers should be written (length, tone, format, language) → Writing style
 - how they understand things (examples, visuals, analogies, step-by-step, jargon) → Understanding style
 - `job <job>: …` → `## Job notes` bullet `- <job-slug>: …` (how THIS person wants that job done; the shared job file is changed with `/job-edit`)
+- `task <task>: …` → `## Task notes` bullet `- <task-slug>: …` (create the section before `## Per project` if missing; the shared task is changed with `/task-edit`)
 - `remove …` → find matching bullet(s), fuzzy is fine; several candidates → show numbered and ask.
 - `change …` / `replace … with …` → edit in place.
 - Nothing specified → briefly show the sections of that layer and ask.
