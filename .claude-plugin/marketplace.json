@@ -1,0 +1,14 @@
+{
+  "name": "claude-personas",
+  "description": "Personas and jobs for Claude Code \u2014 Claude answers for a specific person, in their style, thinking in the job you give it.",
+  "owner": {
+    "name": "Mohan Viswagna Muthaluru Ranga"
+  },
+  "plugins": [
+    {
+      "name": "personas",
+      "source": "./",
+      "description": "Personas and jobs for Claude Code: /persona <name> [job, job]."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "personas",
+  "version": "1.0.0",
+  "description": "Personas and jobs for Claude Code: load a person's profile (who they are, how they write and understand, their rules) plus job roles (coding, marketer, video editor...) and Claude answers for that person.",
+  "author": {
+    "name": "Mohan Viswagna Muthaluru Ranga"
+  },
+  "homepage": "https://github.com/MohanViswagnaMR/claude-personas",
+  "license": "MIT",
+  "keywords": [
+    "persona",
+    "profile",
+    "roles",
+    "skills",
+    "memory"
+  ],
+  "icon": ".claude-plugin/icon.png"
+}

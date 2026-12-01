@@ -1,0 +1,4 @@
+# never commit real people's profiles
+personas/*.md
+!starter/**
+.DS_Store

@@ -1,0 +1,95 @@
+<img src=".claude-plugin/icon.png" width="96" align="right" alt="">
+
+# Claude Personas
+
+Skills for [Claude Code](https://claude.com/claude-code) that let Claude answer **for a specific person**:
+it knows who they are, writes the way they like, explains the way they understand, follows their rules —
+and thinks in the **job** you give it (coding, marketer, video editor, or your own).
+
+```
+/persona alex                         → Claude answers for Alex (with Alex's default jobs)
+/persona alex coding                  → ...thinking like a developer
+/persona alex video-editor, marketer  → ...both jobs combined into one expert
+```
+
+## Install
+
+**Option A — script (recommended, gives the short `/persona` commands)**
+```bash
+git clone https://github.com/MohanViswagnaMR/claude-personas.git
+cd claude-personas
+./install.sh
+```
+Restart Claude Code. Update later with `git pull && ./install.sh`. Remove with `./install.sh uninstall`
+(your personas are kept).
+
+**Option B — Claude Code plugin**
+```
+/plugin marketplace add MohanViswagnaMR/claude-personas
+/plugin install personas@claude-personas
+```
+Plugin commands are namespaced, e.g. `/personas:persona alex coding`. Starter templates and jobs are
+copied to `~/.claude/personas/` the first time you use a command.
+
+## Quick start
+```
+/create-persona Alex      ← short interview: who they are, writing style, understanding style
+/persona alex coding      ← use it
+```
+
+## How it works
+
+### WHO — the person · `~/.claude/personas/<name>.md`
+| Section | What it's for |
+|---|---|
+| Identity | Full name, **what to call them** (Claude addresses them by name), date of birth |
+| Education · Experience | Optional — helps judge what they already know |
+| Life & lifestyle | Routine, budget, time limits — keeps advice realistic |
+| **Writing style** | How answers are written: length, tone, format, language |
+| **Understanding style** | How they take things in: examples first, diagrams, step-by-step, jargon explained… |
+| Rules · Never do | Always / never |
+| Background · Glossary | Their world and their shorthand |
+| Job notes | How *this* person wants a job done (`- coding: Python only`) |
+| Per project | Rules only for one project folder |
+
+### JOB — the role · `~/.claude/personas/jobs/<job>.md`
+Mindset · Skills · **Thinking format** (the steps to structure any task) · Output format · Rules ·
+Quality checklist · Tools. Shared by every persona. Starter jobs: `coding`, `video-editor`, `marketer`.
+Several jobs → the first one leads, the others merge in. Unknown job → Claude offers to create it.
+
+### Project rules (later wins)
+1. Main persona file
+2. `## Per project` lines in it, matched by folder name
+3. Add-on file inside the project: `<project>/.claude/personas/<name>.md`
+   (add `.claude/personas/` to that project's `.gitignore` if you don't want it committed)
+
+### Auto-learn
+While a persona is active Claude picks up **lasting rules and facts** from the chat (things you say,
+corrections, patterns seen twice) and saves them to the right section, tagged `_(auto)_`, with a
+`📝 Saved to …` line. **No chat memory** — never conversation history, summaries or task details.
+Contradictions always ask first. Set per person: `auto_learn: auto | ask | off`.
+
+**Priority:** safety > person's rules > person's job notes > job file > Claude defaults.
+Writing & understanding style come from the person; task structure comes from the job.
+
+## Commands
+| Command | What it does |
+|---|---|
+| `/persona <name> [job, job]` | Load a person (+ jobs). `/persona` alone shows what's active |
+| `/persona-job <job>` · `+job` · `-job` | Switch / add / drop jobs mid-chat |
+| `/create-persona <name>` | New person (short interview) |
+| `/persona-edit <name> <change>` | Change a person — `--here` (project add-on), `--project <folder>`, `job <job>: …` |
+| `/persona-remember` | Sweep the chat for new rules/facts and save the ones you approve |
+| `/persona-remember auto on\|ask\|off` · `review` · `undo` | Auto-learn mode · review auto entries · undo last |
+| `/persona-list` · `/job-list` | List people / jobs |
+| `/create-job <job>` · `/job-edit <job> <change>` | New job · change or delete a job |
+| `/persona-off` | Back to normal answers |
+| `/persona-delete <name>` | Delete a person (asks first) |
+
+## Privacy
+Everything stays in plain markdown files on your machine (`~/.claude/personas/`). Nothing is uploaded
+by these skills. Passwords, card numbers and other secrets are never saved. Claude answers *for* the
+person — it never pretends to be them.
+
+## License
+MIT

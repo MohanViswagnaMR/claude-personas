@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D97757"/>
+      <stop offset="1" stop-color="#8E3B2A"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF8F2"/>
+      <stop offset="1" stop-color="#F3E3D6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  <!-- profile card -->
+  <rect x="196" y="176" width="632" height="672" rx="72" fill="url(#card)"/>
+  <!-- person -->
+  <circle cx="512" cy="372" r="108" fill="#8E3B2A"/>
+  <path d="M312 640c0-110 90-180 200-180s200 70 200 180v24H312z" fill="#8E3B2A"/>
+  <!-- rule lines -->
+  <rect x="300" y="716" width="424" height="28" rx="14" fill="#D97757" opacity=".55"/>
+  <rect x="300" y="768" width="290" height="28" rx="14" fill="#D97757" opacity=".35"/>
+  <!-- job badge -->
+  <circle cx="770" cy="770" r="150" fill="#2B2B2B" stroke="#FFF8F2" stroke-width="22"/>
+  <rect x="672" y="730" width="196" height="118" rx="18" fill="#FFF8F2"/>
+  <path d="M732 730v-20a16 16 0 0 1 16-16h44a16 16 0 0 1 16 16v20" fill="none" stroke="#FFF8F2" stroke-width="14" stroke-linecap="round"/>
+  <rect x="672" y="776" width="196" height="10" fill="#2B2B2B"/>
+  <rect x="754" y="766" width="32" height="30" rx="6" fill="#D97757"/>
+</svg>
