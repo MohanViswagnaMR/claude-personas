@@ -2,3 +2,6 @@
 personas/*.md
 !starter/**
 .DS_Store
+
+# exports hold personal data
+personas-export-*.zip

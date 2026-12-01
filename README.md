@@ -107,8 +107,19 @@ Writing & understanding style come from the person; task structure comes from th
 | `/persona <name> <task> [input]` | Load the person and run their task in one go |
 | `/persona-task <task> [input]` | Run a task of the loaded person (no task = list theirs) · `--save` · name only needed if none is loaded |
 | `/create-task [person] <name>` · `/task-edit [person] <task> <change>` | New task for a person (from an example or "what we just did") · change, rename, `copy-to <person>`, delete |
+| `/persona-export [person…]` | Everything (people, tasks, jobs, skills) in one `.zip` → `~/Downloads` |
+| `/persona-import <file.zip>` | Set up a new computer from that file (asks before replacing anything) |
 | `/persona-off` | Back to normal answers |
 | `/persona-delete <name>` | Delete a person (asks first) |
+
+## Move to a new computer
+```
+/persona-export                    → ~/Downloads/personas-export-<date>.zip  (people, tasks, jobs + the skills)
+/persona-import ~/personas-export-<date>.zip    → on the new computer
+```
+No skills on the new computer yet? Unzip the export and run
+`python3 skills/persona-export/personas_sync.py apply <the zip> --skills yes`, then restart Claude Code.
+The export holds personal details — keep it private.
 
 ## Privacy
 Everything stays in plain markdown files on your machine (`~/.claude/personas/`). Nothing is uploaded

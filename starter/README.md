@@ -62,5 +62,7 @@ tasks
 | `/persona <name> <task> [input]` | Load the person and run their task in one go |
 | `/persona-task <task> [input]` | Run a task of the loaded person (no task = list theirs) |
 | `/create-task [person] <name>` · `/task-edit [person] <task> <change>` | New task for a person / change, copy or delete |
+| `/persona-export [person…]` | Everything (people, tasks, jobs, skills) in one `.zip` → `~/Downloads` |
+| `/persona-import <file.zip>` | Set up a new computer from that file (asks before replacing anything) |
 | `/persona-off` | Back to normal |
 | `/persona-delete <name>` | Delete a person (asks first) |
