@@ -16,7 +16,7 @@ PERSONAS = CLAUDE / "personas"
 SKILLS_DIR = CLAUDE / "skills"
 SKILL_NAMES = ["persona", "create-persona", "persona-edit", "persona-list", "persona-remember",
                "persona-off", "persona-delete", "persona-job", "create-job", "job-edit", "job-list",
-               "persona-task", "create-task", "task-edit", "persona-export", "persona-import"]
+               "persona-task", "create-task", "task-edit", "persona-export", "persona-import", "persona-sync"]
 FORMAT = "claude-personas-export"
 SKIP_DIRS = {".trash"}
 TODAY = datetime.date.today().isoformat()
@@ -33,7 +33,7 @@ def collect(people, jobs=True):
             continue
         rel = p.relative_to(PERSONAS)
         top = rel.parts[0]
-        if top in SKIP_DIRS or top.startswith("_imported-") or p.name.startswith(".") or p.suffix in {".zip"}:
+        if top in SKIP_DIRS or top.startswith((".", "_imported-", "_local-")) or p.name.startswith(".") or p.suffix in {".zip"}:
             continue
         if len(rel.parts) == 1 and not rel.name.startswith("_") and rel.name != "README.md":
             if rel.stem not in people:          # a person file

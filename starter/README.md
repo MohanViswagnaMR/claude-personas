@@ -64,5 +64,6 @@ tasks
 | `/create-task [person] <name>` · `/task-edit [person] <task> <change>` | New task for a person / change, copy or delete |
 | `/persona-export [person…]` | Everything (people, tasks, jobs, skills) in one `.zip` → `~/Downloads` |
 | `/persona-import <file.zip>` | Set up a new computer from that file (asks before replacing anything) |
+| `/persona-sync` | Same personas on every computer via a **private** GitHub repo (auto pull on start, auto upload after changes) |
 | `/persona-off` | Back to normal |
 | `/persona-delete <name>` | Delete a person (asks first) |

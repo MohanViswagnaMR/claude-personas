@@ -109,10 +109,20 @@ Writing & understanding style come from the person; task structure comes from th
 | `/create-task [person] <name>` · `/task-edit [person] <task> <change>` | New task for a person (from an example or "what we just did") · change, rename, `copy-to <person>`, delete |
 | `/persona-export [person…]` | Everything (people, tasks, jobs, skills) in one `.zip` → `~/Downloads` |
 | `/persona-import <file.zip>` | Set up a new computer from that file (asks before replacing anything) |
+| `/persona-sync` | Same personas on every computer via a **private** GitHub repo (auto pull on start, auto upload after changes) |
 | `/persona-off` | Back to normal answers |
 | `/persona-delete <name>` | Delete a person (asks first) |
 
-## Move to a new computer
+## Same personas on every computer
+```
+/persona-sync              → first computer: creates a PRIVATE repo (claude-personas-data) and uploads your personas
+/persona-sync join <repo>  → every other computer (after installing the skills and `gh auth login`)
+```
+After that it's automatic: the latest personas are pulled when Claude Code starts, and changes are uploaded
+after each reply. Offline is fine — it catches up later. If the same file changed on two computers,
+`/persona-sync` helps you merge them; nothing is lost.
+
+## Move to a new computer (one-off, no GitHub)
 ```
 /persona-export                    → ~/Downloads/personas-export-<date>.zip  (people, tasks, jobs + the skills)
 /persona-import ~/personas-export-<date>.zip    → on the new computer

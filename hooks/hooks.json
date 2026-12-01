@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/skills/persona-sync/persona_sync.sh\" pull --hook", "timeout": 30 } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/skills/persona-sync/persona_sync.sh\" push --hook \"Update personas\" >/dev/null 2>&1 &", "timeout": 5 } ] }
+    ]
+  }
+}
