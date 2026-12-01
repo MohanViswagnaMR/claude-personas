@@ -68,6 +68,15 @@ It runs in that person's style. `_task-examples/` has `notes` and `report` to st
 /persona alex                           → or load Alex first…
 /persona-task notes meeting.txt         → …then run tasks without repeating the name
 ```
+Several at once, run in order (a later task can use the earlier result):
+```
+/persona alex
+jobs
+- marketer
+tasks
+- notes meeting.txt
+- report this week
+```
 
 ### Project rules (later wins)
 1. Main persona file

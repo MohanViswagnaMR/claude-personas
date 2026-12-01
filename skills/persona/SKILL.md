@@ -1,7 +1,7 @@
 ---
 name: persona
 description: Load a saved persona (who a person is, how they write and understand, their rules — from ~/.claude/personas/<name>.md plus project add-ons) and optionally one or more jobs (~/.claude/personas/jobs/<job>.md, e.g. coding, video-editor, marketer) that set the skills and thinking format. Then answer the rest of the chat for that person, addressing them by name. Use when the user types /persona <name> [job, job] [task [input]] (a task name runs that person's routine task right after loading), or says "act for Alex as a marketer", "I'm asking as <name>".
-argument-hint: <name> [job, job] [task [input]]   e.g.  alex video-editor, marketer   ·   alex notes meeting.txt
+argument-hint: <name> [job, job] [task [input]]  — or a block: <name> / jobs: … / tasks: - notes - report
 ---
 
 # /persona — load a person (and their jobs)
@@ -27,6 +27,18 @@ Arguments: `$ARGUMENTS`
    - otherwise → a **job** (split on commas, `+`, `and` or spaces; match job slug / `name:` / `aliases:`, e.g. "Video-editor" → video-editor, "coder" → coding).
    - A word that is both a job and one of their tasks → it's the task (say so in the confirm line).
    Examples: `/persona mohan notes meeting.txt` → load Mohan, run his notes task on meeting.txt · `/persona mohan marketer report this week` → Mohan as marketer, then run his report task with input "this week".
+   **Block form** (several lines after the name) — section words `jobs` / `tasks` / `input` (with or without `:`), each followed by `- item` lines or a comma list on the same line:
+   ```
+   /persona mohan
+   jobs
+   - marketer
+   tasks
+   - notes meeting.txt
+   - report this week
+   input
+   - <shared text, file or topic for tasks that have no input of their own>
+   ```
+   Every listed task is queued **in the order given**; text after a task name on its line is that task's own input. Lines that aren't under a section word are read with the one-line rules above.
    - No arguments → show the active persona + jobs + loaded layers, then list personas and jobs. Stop.
    - No job given → use `default_jobs:` from the persona; if empty, run with no job (general help).
    - Persona not found → show list, offer `/create-persona <name>`. Two matches → ask.
@@ -45,7 +57,12 @@ Arguments: `$ARGUMENTS`
 5. **Confirm in one line**, addressed to them, in their style, e.g.
    `Hi Alex — ready as Video Editor + Marketer (+ my-shop project rules). Short steps, examples first.`
    Add `· tasks: report, notes` if they have any. If the message also held a question, answer it straight away.
-6. **Task given?** Run it right away exactly as `/persona-task` does (steps 4–9 there), with the person and jobs just loaded. The persona stays active afterwards.
+6. **Tasks given?** Before running anything, check every queued task exists for this person. Missing ones → list them all in ONE question: create them now (from `~/.claude/personas/_task-examples/` when one matches, else via `/create-task`), skip them, or cancel. Also collect any missing inputs for all tasks in that same single round.
+   Then run the tasks **one after another, in order**, each exactly as `/persona-task` does (steps 4–9 there), with the person and jobs just loaded:
+   - start each with a heading `### <n>/<total> · <Task name>`;
+   - a later task may use an earlier task's result as input when that's the natural flow (e.g. notes → report); say so in one line;
+   - if one fails, say why in one line and carry on with the next.
+   Finish with one line: `Done — notes ✓, report ✓ for Mohan` (+ saved paths). The persona stays active afterwards.
 
 ## Auto-learn (keeps the persona growing from the chat)
 Mode = `auto_learn:` in the persona frontmatter (`auto` if missing). Say the mode in the confirm line, e.g. `· auto-learn on`.
