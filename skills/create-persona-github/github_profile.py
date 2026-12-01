@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Summarise a PUBLIC GitHub profile as compact JSON for building a persona.
 
-  github_profile.py <username or profile URL> [--repos 12] [--readmes 4]
+  github_profile.py <username or profile URL> [--repos 12] [--readmes 4] [--private]
 
 Uses `gh api` when available (higher rate limit), else the public REST API.
-Only public data; e-mail addresses are never included.
+Public data only, unless --private: then ALSO your own private repos — allowed only when
+<username> is the account `gh` is logged in as. E-mail addresses are never included.
 """
 import base64, collections, json, re, shutil, subprocess, sys, urllib.request
 
@@ -40,11 +41,29 @@ def main():
     login = re.sub(r"^https?://(www\.)?github\.com/", "", sys.argv[1]).strip("/@ ").split("/")[0]
     nrepos = int(sys.argv[sys.argv.index("--repos") + 1]) if "--repos" in sys.argv else 12
     nread = int(sys.argv[sys.argv.index("--readmes") + 1]) if "--readmes" in sys.argv else 4
+    private = "--private" in sys.argv
     u = api(f"users/{login}")
     if not u or "login" not in u:
         sys.exit(f"GitHub user not found: {login}")
-    repos = api(f"users/{login}/repos?per_page=100&sort=pushed") or []
-    own = [r for r in repos if not r.get("fork") and not r.get("archived")]
+    if private:
+        if not shutil.which("gh"):
+            sys.exit("--private needs the GitHub CLI (gh) logged in as you.")
+        me = subprocess.run(["gh", "api", "user", "-q", ".login"], capture_output=True, text=True).stdout.strip()
+        if me.lower() != u["login"].lower():
+            sys.exit(f"--private only works for your own profile (gh is logged in as {me or 'nobody'}, not {u['login']}).")
+        repos = []
+        page = 1
+        while True:
+            batch = api(f"user/repos?per_page=100&page={page}&affiliation=owner&visibility=all&sort=pushed") or []
+            repos += batch
+            if len(batch) < 100:
+                break
+            page += 1
+    else:
+        repos = api(f"users/{login}/repos?per_page=100&sort=pushed") or []
+    # skip forks, archived repos and the persona sync repo itself (it holds the personas)
+    own = [r for r in repos if not r.get("fork") and not r.get("archived")
+           and "synced by claude-personas" not in (r.get("description") or "")]
     own.sort(key=lambda r: (r.get("stargazers_count", 0) * 3 + (1 if r.get("description") else 0), r.get("pushed_at", "")), reverse=True)
     top = own[:nrepos]
     langs = collections.Counter()
@@ -66,7 +85,9 @@ def main():
         "profile_readme": readme(login, login, 3000),
         "languages_pct": {k: round(v * 100 / total) for k, v in langs.most_common(10)},
         "topics": collections.Counter(t for r in own for t in r.get("topics", [])).most_common(15),
-        "repos": [{"name": r["name"], "description": r.get("description"), "language": r.get("language"),
+        "includes_private": private,
+        "private_repos": sum(1 for r in repos if r.get("private")),
+        "repos": [{"name": r["name"], "private": bool(r.get("private")), "description": r.get("description"), "language": r.get("language"),
                    "topics": r.get("topics", []), "stars": r.get("stargazers_count", 0),
                    "updated": (r.get("pushed_at") or "")[:10], "homepage": r.get("homepage") or None} for r in top],
         "readmes": {r["name"]: readme(login, r["name"]) for r in top[:nread]},
