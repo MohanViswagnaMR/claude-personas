@@ -13,6 +13,8 @@ thinks in the **job** you give it (coding, marketer, video editor, or your own) 
 /persona alex video-editor, marketer  → ...both jobs combined into one expert
 ```
 
+**Works on all your computers:** `/persona-sync` keeps your personas in your own private GitHub repo — [how to set it up](#same-personas-on-every-computer-sync).
+
 ## Install
 
 **Option A — script (recommended, gives the short `/persona` commands)**
@@ -109,20 +111,94 @@ Writing & understanding style come from the person; task structure comes from th
 | `/create-task [person] <name>` · `/task-edit [person] <task> <change>` | New task for a person (from an example or "what we just did") · change, rename, `copy-to <person>`, delete |
 | `/persona-export [person…]` | Everything (people, tasks, jobs, skills) in one `.zip` → `~/Downloads` |
 | `/persona-import <file.zip>` | Set up a new computer from that file (asks before replacing anything) |
-| `/persona-sync` | Same personas on every computer via a **private** GitHub repo (auto pull on start, auto upload after changes) |
+| `/persona-sync` | Same personas on every computer via a **private** GitHub repo — see [Sync](#same-personas-on-every-computer-sync) |
 | `/persona-off` | Back to normal answers |
 | `/persona-delete <name>` | Delete a person (asks first) |
 
-## Same personas on every computer
-```
-/persona-sync              → first computer: creates a PRIVATE repo (claude-personas-data) and uploads your personas
-/persona-sync join <repo>  → every other computer (after installing the skills and `gh auth login`)
-```
-After that it's automatic: the latest personas are pulled when Claude Code starts, and changes are uploaded
-after each reply. Offline is fine — it catches up later. If the same file changed on two computers,
-`/persona-sync` helps you merge them; nothing is lost.
+## Same personas on every computer (sync)
 
-## Move to a new computer (one-off, no GitHub)
+Use your personas on your laptop, your desktop and your work PC — and have an edit on one show up on all
+of them. Sync keeps `~/.claude/personas/` in **your own private GitHub repo**. The code (this repo) stays
+public; your data never goes here.
+
+```mermaid
+flowchart LR
+  A["Laptop<br/>~/.claude/personas"] <-- "pull on start<br/>push after changes" --> R[("Your PRIVATE repo<br/>github.com/you/claude-personas-data")]
+  B["Desktop<br/>~/.claude/personas"] <-- "pull on start<br/>push after changes" --> R
+  C["Work PC<br/>~/.claude/personas"] <-- "pull on start<br/>push after changes" --> R
+```
+
+### What you need on every computer
+- Claude Code with these skills installed ([Install](#install) — script or plugin)
+- `git` and the [GitHub CLI](https://cli.github.com) logged in: `gh auth login`
+
+### 1 · First computer — create the private repo
+In Claude Code:
+```
+/persona-sync
+```
+Pick **"This is my first computer"**. Claude asks you to confirm, then:
+- creates a **private** repo `claude-personas-data` on your GitHub account (it checks it really is private),
+- uploads your personas, their tasks and the jobs,
+- turns on automatic sync.
+
+Want another name? `/persona-sync setup my-personas`.
+
+### 2 · Every other computer — join it
+```bash
+gh auth login
+git clone https://github.com/MohanViswagnaMR/claude-personas.git
+cd claude-personas && ./install.sh
+```
+Then in Claude Code:
+```
+/persona-sync join claude-personas-data
+```
+and restart Claude Code. Nothing on that computer is lost when it joins:
+
+| On this computer… | What happens |
+|---|---|
+| a file that isn't online yet | added and uploaded |
+| the same file as online | nothing to do |
+| a different version of a file that's online | the online version is used; this computer's copy is kept in `personas/_local-<time>/` so you can compare (Claude offers to merge it) |
+| the whole old folder | kept as `~/.claude/personas.before-sync-<time>/` |
+
+### 3 · Everyday — automatic
+- **When Claude Code starts** → the latest personas are pulled.
+- **After a reply that changed a persona** (a new rule, an auto-learned fact, a new task) → committed and uploaded in the background.
+- **Offline** → works from the local copy, uploads next time.
+
+This runs through two small Claude Code hooks (`SessionStart` → pull, `Stop` → push). With the install
+script, `/persona-sync` adds them to `~/.claude/settings.json`; the plugin ships them itself. They do
+nothing until sync is set up.
+
+### When two computers changed the same file
+If you edited the same persona on two computers before they synced, Claude tells you on the next start.
+Run `/persona-sync`: for each file it shows both versions and asks **merge both** / **keep this computer's** /
+**keep the online one**. Nothing is overwritten without asking, and it never force-pushes.
+
+### What syncs
+| Synced | Not synced |
+|---|---|
+| people (`<name>.md`), their tasks (`<name>/tasks/`), jobs, templates, task examples | `.trash/`, `_imported-*/`, `_local-*/`, export `.zip` files |
+| | project add-ons inside other repos (`<project>/.claude/personas/`) — they travel with that project |
+
+### Sync commands
+| Command | What it does |
+|---|---|
+| `/persona-sync` | Status (or the setup choice if not synced yet) |
+| `/persona-sync setup [name]` | First computer: create the private repo and upload |
+| `/persona-sync join <repo>` | Another computer: connect to your repo (`name`, `owner/name` or any git URL) |
+| `/persona-sync pull` · `push` | Sync right now |
+| `/persona-sync auto on` · `auto off` | Turn automatic sync on/off on this computer |
+| `/persona-sync disconnect` | Stop syncing here (keeps every file and the GitHub repo) |
+
+### Troubleshooting
+- **"Not logged in to GitHub"** → run `gh auth login`, then try again.
+- **Changes don't appear on the other computer** → restart Claude Code there (it pulls on start) or run `/persona-sync pull`; check `/persona-sync` shows "Not uploaded: 0" on the computer you edited.
+- **Prefer no GitHub at all?** Use `/persona-export` and `/persona-import` below to move a single file instead.
+
+## Move to a new computer without GitHub (one file)
 ```
 /persona-export                    → ~/Downloads/personas-export-<date>.zip  (people, tasks, jobs + the skills)
 /persona-import ~/personas-export-<date>.zip    → on the new computer
@@ -132,9 +208,11 @@ No skills on the new computer yet? Unzip the export and run
 The export holds personal details — keep it private.
 
 ## Privacy
-Everything stays in plain markdown files on your machine (`~/.claude/personas/`). Nothing is uploaded
-by these skills. Passwords, card numbers and other secrets are never saved. Claude answers *for* the
-person — it never pretends to be them.
+- Your personas are plain markdown files on your machine (`~/.claude/personas/`).
+- Nothing leaves your computer unless **you** turn it on: `/persona-sync` uploads only to a **private** repo on
+  your own GitHub account (it checks it's private), and `/persona-export` only writes a local file.
+- Your personal data never goes into this public repo.
+- Passwords, card numbers and other secrets are never saved. Claude answers *for* the person — it never pretends to be them.
 
 ## License
 MIT
