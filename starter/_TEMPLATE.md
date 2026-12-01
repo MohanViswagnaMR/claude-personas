@@ -4,6 +4,7 @@ slug: <lowercase-short-name>
 call_me: <name to address them by, e.g. Alex>
 aliases: []            # other names that load this persona, e.g. [AJ]
 dob: <YYYY-MM-DD>      # optional; age is worked out from this
+github:                # optional; GitHub username (used by /create-persona-github --refresh)
 default_jobs: []       # optional; jobs used when /persona <name> is called without a job
 auto_learn: auto       # auto = save what the chat teaches automatically | ask = ask first | off
 created: <YYYY-MM-DD>

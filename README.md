@@ -37,6 +37,7 @@ copied to `~/.claude/personas/` the first time you use a command.
 ## Quick start
 ```
 /create-persona Alex      ← short interview: who they are, writing style, understanding style
+/create-persona-github alexdev   ← or: draft it from a public GitHub profile
 /persona alex coding      ← use it
 ```
 
@@ -101,6 +102,7 @@ Writing & understanding style come from the person; task structure comes from th
 | `/persona <name> [job, job]` | Load a person (+ jobs). `/persona` alone shows what's active |
 | `/persona-job <job>` · `+job` · `-job` | Switch / add / drop jobs mid-chat |
 | `/create-persona <name>` | New person (short interview) |
+| `/create-persona-github <user>` | Draft a persona from a public GitHub profile (projects, languages, coding & writing style) — you approve it; `--refresh` later |
 | `/persona-edit <name> <change>` | Change a person — `--here` (project add-on), `--project <folder>`, `job <job>: …` |
 | `/persona-remember` | Sweep the chat for new rules/facts and save the ones you approve |
 | `/persona-remember auto on\|ask\|off` · `review` · `undo` | Auto-learn mode · review auto entries · undo last |

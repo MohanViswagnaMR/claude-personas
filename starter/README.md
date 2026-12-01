@@ -54,6 +54,7 @@ tasks
 | `/persona alex video-editor, marketer` | Two jobs combined (video-editor leads) |
 | `/persona-job marketer` · `+coding` · `-coding` | Switch / add / drop jobs mid-chat |
 | `/create-persona <name>` | New person (short interview) |
+| `/create-persona-github <user>` | Draft a persona from a public GitHub profile (projects, languages, coding & writing style) — you approve it; `--refresh` later |
 | `/persona-edit <name> <change>` | Change the person (`--here`, `--project <folder>`, `job <job>: …`) |
 | `/persona-remember [--here]` | Save what this chat learned |
 | `/persona-remember auto on\|ask\|off` · `review` · `undo` | Auto-learn mode / review auto entries / undo last |

@@ -6,7 +6,7 @@
 set -euo pipefail
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLAUDE="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
-SKILLS=(persona create-persona persona-edit persona-list persona-remember persona-off persona-delete persona-job create-job job-edit job-list persona-task create-task task-edit persona-export persona-import persona-sync)
+SKILLS=(persona create-persona create-persona-github persona-edit persona-list persona-remember persona-off persona-delete persona-job create-job job-edit job-list persona-task create-task task-edit persona-export persona-import persona-sync)
 
 if [[ "${1:-}" == "uninstall" ]]; then
   [[ -f "$CLAUDE/skills/persona-sync/persona_sync.sh" ]] && bash "$CLAUDE/skills/persona-sync/persona_sync.sh" unhook

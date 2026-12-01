@@ -14,7 +14,7 @@ from pathlib import Path, PurePosixPath
 CLAUDE = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
 PERSONAS = CLAUDE / "personas"
 SKILLS_DIR = CLAUDE / "skills"
-SKILL_NAMES = ["persona", "create-persona", "persona-edit", "persona-list", "persona-remember",
+SKILL_NAMES = ["persona", "create-persona", "create-persona-github", "persona-edit", "persona-list", "persona-remember",
                "persona-off", "persona-delete", "persona-job", "create-job", "job-edit", "job-list",
                "persona-task", "create-task", "task-edit", "persona-export", "persona-import", "persona-sync"]
 FORMAT = "claude-personas-export"
